@@ -1,0 +1,88 @@
+Gia sư Toán AI THPT (Lớp 10–12)
+
+Ứng dụng web hỗ trợ giải và hướng dẫn Toán THPT sử dụng Streamlit, SymPy và Groq API (openai/gpt-oss-120b).
+
+📋 Yêu cầu trước khi chạy
+
+Máy tính chạy Windows (hoặc macOS / Linux).
+
+Đã cài Python 3.10 trở lên (khi cài trên Windows nhớ tích chọn Add python.exe to PATH).
+
+Một Groq API Key miễn phí (lấy tại console.groq.com).
+
+🚀 Cách chạy nhanh (Dành cho Windows)
+
+Giải nén thư mục dự án (đảm bảo mở đúng thư mục chứa file math_app.py và run_math_app.bat).
+
+Tạo file cấu hình API Key (tùy chọn):
+
+Tạo một file tên là .env ngay cạnh math_app.py và dán nội dung sau:
+
+PROVIDER=groq
+GROQ_API_KEY=gsk_key_cua_ban
+GROQ_MODEL=openai/gpt-oss-120b
+
+
+(Nếu không tạo file .env, bạn vẫn có thể nhập API Key trực tiếp ở thanh bên sau khi mở web.)
+
+Nhấp đúp vào file run_math_app.bat.
+
+Lần đầu chạy, script sẽ tự tạo môi trường ảo .venv và cài đặt toàn bộ thư viện cần thiết (cần có kết nối Internet).
+
+Chờ vài giây, trình duyệt sẽ tự động mở ứng dụng tại địa chỉ http://localhost:8501.
+
+💻 Cách chạy bằng dòng lệnh (Windows / macOS / Linux)
+
+Mở Terminal / PowerShell ngay tại thư mục chứa mã nguồn (nơi có file math_app.py và requirements.txt):
+
+# 1. Cài đặt các thư viện cần thiết
+pip install -r requirements.txt
+
+# 2. Chạy ứng dụng
+streamlit run math_app.py
+
+
+(Nếu máy Windows không nhận lệnh pip hoặc streamlit, hãy thêm py -m ở phía trước:)
+
+py -m pip install -r requirements.txt
+py -m streamlit run math_app.py
+
+
+(Nếu file chính trong thư mục vẫn còn tên là math_app (1).py, hãy thay math_app.py bằng "math_app (1).py".)
+
+📱 Mở trên điện thoại (cùng mạng Wi-Fi)
+
+Khi ứng dụng đang chạy trên máy tính, nhìn vào cửa sổ Terminal sẽ thấy dòng Network URL (ví dụ: http://192.168.1.10:8501). Mở trình duyệt trên điện thoại và nhập đúng địa chỉ đó để sử dụng.
+
+🛠 Xử lý nhanh các lỗi thường gặp
+
+Lỗi
+
+Cách khắc phục
+
+No module named streamlit
+
+Chưa cài thư viện. Chạy lại py -m pip install -r requirements.txt.
+
+File does not exist: math_app.py
+
+Terminal đang mở sai thư mục (có thể bị lồng 2 lớp thư mục sau khi giải nén). Hãy mở lại đúng thư mục chứa file .py.
+
+Ứng dụng báo thiếu API Key
+
+Kiểm tra lại file .env (phải đặt đúng tên .env, không kèm đuôi .txt) hoặc dán key trực tiếp vào thanh bên của ứng dụng.
+
+☁️ Đưa lên mạng dùng ở mọi nơi (Streamlit Community Cloud)
+
+Đẩy mã nguồn lên GitHub (gồm math_app.py, free_math_agent.py, requirements.txt, .gitignore — không đẩy file .env).
+
+Vào share.streamlit.io, chọn New app → chọn repo, nhánh main, và file chính math_app.py.
+
+Vào Settings → Secrets và dán:
+
+PROVIDER = "groq"
+GROQ_API_KEY = "gsk_key_cua_ban"
+GROQ_MODEL = "openai/gpt-oss-120b"
+
+
+Bấm Save để ứng dụng hoạt động online mà không cần bật máy tính.
